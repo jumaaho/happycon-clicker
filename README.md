@@ -2,6 +2,8 @@
 
 A tiny macOS menu-bar presentation clicker for a Bluetooth-paired Nintendo Switch Joy-Con. **Y = previous (Left Arrow), A = next (Right Arrow).** No third-party dependencies.
 
+> **⚠️ Not extensively tested.** It may break in the middle of an important presentation. Keep a keyboard or a regular clicker within reach.
+>
 > **First-time use:** HappyCon needs macOS **Accessibility** permission to send arrow keys (step 4 below). After granting it, you may need to **quit and reopen the app** before slides start changing.
 >
 > **Something not working?** This is a small hobby project with no support. The code is short. Open the repo in your own coding agent (Claude Code, Cursor, etc.) and ask it to troubleshoot or adapt it for your setup.
