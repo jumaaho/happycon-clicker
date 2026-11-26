@@ -21,5 +21,12 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
-codesign --force --sign - "$APP"
+# A stable identity keeps macOS privacy permissions across rebuilds (see scripts/create-signing-cert.sh).
+IDENTITY="${HAPPYCON_SIGN_IDENTITY:-HappyCon Local Signing}"
+if security find-certificate -c "$IDENTITY" >/dev/null 2>&1; then
+    codesign --force --sign "$IDENTITY" "$APP"
+else
+    codesign --force --sign - "$APP"
+    echo "Note: ad-hoc signed. Permissions reset on every rebuild; run ./scripts/create-signing-cert.sh once to avoid that."
+fi
 printf 'Built %s\n' "$APP"

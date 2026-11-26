@@ -12,6 +12,10 @@ Use a Bluetooth-paired original Nintendo Switch Joy-Con (R) as a presentation cl
 - Pause and test mode are available in the menu. Test mode displays actions without sending keys.
 - Setup consumes inputs without sending keys. The two bindings must differ.
 - Missing Accessibility permission is visible and blocks key output, but not setup or testing.
+- Custom bindings: any learned button can map to a keyboard shortcut chosen in a click-only editor (modifier checkboxes, key menu) (optional modifiers plus an optional key; modifier-only such as ⌃⌥ is allowed). One binding per button; re-binding replaces it.
+- Each binding is tap (one complete press per button press) or hold (keys down while the button is held, released on button release). Modifier-only shortcuts default to hold for push-to-talk tools such as Wispr Flow.
+- Held keys are released on pause, test mode, setup, binding edits, disconnect, sleep and quit.
+- Version 0.1 Y/A mappings migrate automatically to bindings.
 
 ## Implementation choice
 Swift, AppKit, Apple's GameController framework, and CoreGraphics. No third-party dependencies, driver, web server, or polling of input. Background controller events are intentional for a presentation utility. A standard .app bundle provides a stable permission target. Build locally using Xcode Command Line Tools.
@@ -28,11 +32,11 @@ Button learning avoids assuming that Apple's standardized A/B/X/Y names match th
 Hardware acceptance (2–5) requires the user's physical button presses and macOS permission approval. A diagnostic command reports framework-visible controllers without sending keys.
 
 ## Later
-Additional actions and buttons, per-app profiles, launch at login. Not included in this version.
+Per-app profiles, launch at login, mouse actions. Not included in this version.
 
 ## Validation on this Mac
 - macOS 15.6.1, Apple Silicon, Swift 6.0.0.
 - Release build, bundle plist validation, and code-signature verification passed.
-- Three automated tests passed: press edges/hold behavior, independent inputs/reset, and persisted mapping/actions.
+- Nine automated tests passed: press/release edges, reset, profile persistence and editing, legacy migration, tap/hold key event ordering and flags, key names.
 - Desktop diagnostics detected one `Joy-Con (R)` with product category `Nintendo Switch Joy-Con (R)` and its button inputs.
-- Physical button calibration and foreground presentation output remain to be verified by the user.
+- Physical button calibration, foreground presentation output and hold-to-talk with Wispr Flow remain to be verified by the user.
